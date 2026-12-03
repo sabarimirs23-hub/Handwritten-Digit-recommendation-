@@ -1,22 +1,23 @@
 # Handwritten Digit Recognizer — Class 12 CBSE AI Project
 
-A Streamlit app that recognizes digits drawn on an on-screen canvas using a neural network trained on MNIST.
+A Streamlit app where users draw a digit from 0 to 9 and a machine-learning model predicts it.
+
+## Why this version is simpler to deploy
+This version uses scikit-learn's built-in handwritten digits dataset and trains a small Random Forest model when the app starts. It does not need a separate `digit_model.keras` file or TensorFlow.
 
 ## SDG connection
-**SDG 4 — Quality Education.** This is a classroom demonstration of AI, image preprocessing, and supervised learning.
+**SDG 4 — Quality Education.** The app provides a hands-on demonstration of image classification and machine learning.
 
 ## Files
-- `app.py` — Streamlit app. If `digit_model.keras` is absent, it trains a model automatically on first startup.
-- `train_model.py` — optional script to train a model locally for five epochs.
-- `requirements.txt` — pinned dependencies.
+- `app.py` — complete Streamlit app, preprocessing, model training and prediction.
+- `requirements.txt` — required libraries.
 
 ## Deploy on Streamlit Community Cloud
-1. Upload `app.py`, `train_model.py`, `requirements.txt`, and `README.md` to your GitHub repository.
+1. Upload `app.py` and `requirements.txt` to your GitHub repository.
 2. Open https://share.streamlit.io/ and sign in with GitHub.
-3. Create an app, select your repository and `main` branch, and set main file path to `app.py`.
-4. Choose Python 3.11 in advanced settings if available, then deploy.
-5. The first startup may take a few minutes because the app downloads MNIST and trains the model if `digit_model.keras` is not present.
-6. If it fails, open **Manage app → Logs** and read the final traceback.
+3. Choose **Create app**.
+4. Select your repository, branch (`main`), and main file path `app.py`.
+5. Deploy. The model trains from the built-in dataset on app startup.
 
 ## Run locally
 Use Python 3.11:
@@ -25,7 +26,7 @@ python -m venv .venv
 ```
 Windows:
 ```bat
-.venv\Scripts\activate
+.venv\\Scripts\\activate
 ```
 macOS/Linux:
 ```bash
@@ -34,15 +35,15 @@ source .venv/bin/activate
 Then:
 ```bash
 pip install -r requirements.txt
-python train_model.py
 streamlit run app.py
 ```
 
 ## Method
-1. Load the MNIST dataset and normalize pixel values.
-2. Train a dense neural network with ten output classes.
-3. Convert the drawing to grayscale, invert it, crop the digit, and center it in a 28×28 image.
-4. Predict the digit and display the model's probability estimates.
+1. Load the built-in 8×8 digit dataset.
+2. Split it into training and test samples.
+3. Train a Random Forest classifier.
+4. Invert, crop and resize the drawn digit to an 8×8 grayscale image.
+5. Predict the digit and show an estimated class probability.
 
 ## Limitations
-The model can make mistakes, especially on handwriting unlike the MNIST examples. The confidence value is not a guarantee.
+The dataset is small and uses 8×8 images. Predictions may be incorrect for unusual handwriting. Test accuracy on a held-out dataset is not a guarantee of accuracy on user drawings.
